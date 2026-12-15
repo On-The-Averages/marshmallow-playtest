@@ -1,17 +1,34 @@
 # Marshmallow Playtest
 
-Public browser-playtest surface for compiled **Marshmallow Escape** Web builds.
+Browser playtest builds of **Marshmallow Escape**, an On The Averages game.
 
-This repository is intentionally deployment-only. The private Godot source, design archive, and development history remain in `On-The-Averages/marshmallow-escape`.
+This repository only holds deployments. The compiled Web builds are published here automatically from the private source repository, `On-The-Averages/marshmallow-escape`, on every build of its `main` branch. Don't edit `site/` by hand: the next build replaces it.
 
 ## Play
 
-After the first successful deployment, open:
+| Experience | Link | For |
+|---|---|---|
+| **Public Beta** | https://on-the-averages.github.io/marshmallow-playtest/ | anyone: the game, a playtester menu and the Beta Tester badge |
+| **Family Playtest** | https://on-the-averages.github.io/marshmallow-playtest/family/ | the development team: the full workshop (Debug console, Lab, course select) |
 
-https://<scrubbed-url-domain>/marshmallow-playtest/
+Both are built from the same commit. The build number is in the Public Beta's **Debug** menu, and bottom-left in the Family build.
 
-Rotate a phone or tablet to landscape. Tap **JUMP** to jump and drag horizontally to steer.
+**How to play:**
+- Rotate a phone or tablet to **landscape**.
+- Marshmallow runs on his own.
+- **Drag left or right** anywhere to steer.
+- Tap **JUMP!** to hop.
 
-## Status
+On a computer: A/D or the arrow keys steer, Space jumps, R restarts.
 
-No playable build has been published yet. Deployment requires GitHub Pages to use **GitHub Actions** and the source repository to publish the compiled Web bundle into this repository.
+## Found something weird?
+
+In the Public Beta, open **Debug → Report a Bug**. It opens a prefilled report here in **Issues**, with game details added for you; tell us what happened and submit it. Nothing is sent until you do. **Copy report** works too, if you'd rather send it another way.
+
+## Layout
+
+- `site/`: the Public Beta, served at the site root.
+- `site/family/`: the Family Playtest.
+- `.github/workflows/pages.yml`: deploys `site/` to GitHub Pages on every push.
+
+The Family path is unlisted but **not private**: anyone with the link can open it. Nothing secret is published in either build.
