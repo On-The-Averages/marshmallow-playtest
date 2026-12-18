@@ -1,1 +1,1 @@
-1834d21 manual feat/support (review build) 2026-12-18T19:23Z
+d6fa253 manual feat/camera-surface (main+#97+#96) 2026-12-18T20:54Z
