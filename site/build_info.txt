@@ -1,1 +1,1 @@
-a97f9f1 manual feat/body-sense-3a 2026-12-18T18:37Z
+1834d21 manual feat/support (review build) 2026-12-18T19:23Z
