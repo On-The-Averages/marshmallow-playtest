@@ -1,1 +1,1 @@
-553e112 manual feat/elastic-e2 (#104 stack + #107 E2) 2026-12-19T00:42Z
+15b8090 manual promote/playtest-e3 (#107 E2 + #109 E3 + #108 lag fix) 2026-12-19T01:34Z
