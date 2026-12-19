@@ -1,1 +1,1 @@
-15b8090 manual promote/playtest-e3 (#107 E2 + #109 E3 + #108 lag fix) 2026-12-19T01:34Z
+4f0f87c manual promote/public-elastic (E1-E3 public, panic 50%, #108 #110) 2026-12-19T02:00Z
