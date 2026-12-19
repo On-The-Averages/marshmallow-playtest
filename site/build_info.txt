@@ -1,1 +1,1 @@
-d6fa253 manual feat/camera-surface (main+#97+#96) 2026-12-18T20:54Z
+a1bd418 manual feat/lab-integration (main+#97+#96+#103 E1+#102 lab) 2026-12-18T23:06Z
