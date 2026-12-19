@@ -1,1 +1,1 @@
-4f0f87c manual promote/public-elastic (E1-E3 public, panic 50%, #108 #110) 2026-12-19T02:00Z
+7bf6d47 manual integration/marshmallow-2026-12-19-1 (Public pre-merge: #115 #116 #117) 2026-12-19T23:49Z
