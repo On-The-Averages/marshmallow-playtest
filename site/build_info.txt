@@ -1,1 +1,1 @@
-7bf6d47 manual integration/marshmallow-2026-12-19-1 (Public pre-merge: #115 #116 #117) 2026-12-19T23:49Z
+1e30d64 manual integration/marshmallow-2026-12-20-tent (Public: #121 tent + #114 fix, on #115-#118; Family-validated on iPhone) 2026-12-20T22:19Z
