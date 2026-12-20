@@ -1,1 +1,1 @@
-9bf214b manual integration/marshmallow-2026-12-19-1 (Family pre-merge playtest: #115 #116 #117 + #118 ending camera) 2026-12-20T02:58Z
+1e30d64 manual integration/marshmallow-2026-12-20-tent (Family pre-merge playtest: #121 tent + #114 fix, on #115-#118) 2026-12-20T21:05Z
