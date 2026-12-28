@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Beta tester notebook</title>
+<meta name="claude:search" content="A notebook for beta testers of a campsite adventure game about a marshmallow. It holds a running log of what changed in each update, and field notes on the real New York plants and rocks behind the campsite. Dark fern green page with pictures from the game and a chart of plant heights measured in marshmallows. Also: release notes, changelog, behind the scenes.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#10301f;--deep:#0a2015;--leaf:#9fce6b;--ink:#f6f1e4;--soft:#c9d8c4;--tent:#ff7a3c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,"Nunito Sans",sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:22px}
+p{margin:.6em 0;max-width:64ch}img{display:block;width:100%}a{color:var(--leaf)}
+a:focus-visible{outline:3px solid var(--tent);outline-offset:3px}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+.hero img{height:clamp(240px,46vw,520px);object-fit:cover}
+.hero .in{padding-top:28px}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:12px}nav a{padding:10px 0;font-weight:700}
+.log{background:var(--deep)}.deep{background:var(--deep)}
+.new{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;margin:28px 0 12px}.new img{border-radius:18px}
+time{color:var(--tent);font-weight:700}
+ol{list-style:none;margin:0;padding:0}.old li{display:grid;grid-template-columns:190px 1fr;gap:4px 32px;padding:20px 0;border-top:1px solid #2c5a3d}
+.old p{margin:.3em 0 0;color:var(--soft)}
+.bar{display:grid;grid-template-columns:230px 1fr;gap:4px 20px;align-items:center;padding:7px 0}
+.bar i{display:block;height:26px;border-radius:0 13px 13px 0;background:var(--leaf)}.bar .him{background:#fff3df;border-top:6px solid #e59a3f}.bar div{display:flex;gap:12px;align-items:center}.bar b{flex:none}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;margin-top:32px}.facts p{color:var(--soft);margin-bottom:0}em{color:var(--leaf)}
+.rocks{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;margin-top:20px}.tag{color:var(--tent);font-weight:700}
+small{font-size:14px;color:var(--soft);display:block;max-width:80ch}
+@media(max-width:720px){.new,.facts,.rocks{grid-template-columns:1fr}.old li,.bar{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero">
+<img src="ledges.jpg" alt="Marshmallow beside mossy rock ledges at night, with ferns growing from the cracks">
+<div class="band" style="padding-block:0 32px"><div class="in">
+<h1>Beta tester notebook</h1>
+<p>What changed in each Marshmallow Escape update, and the true stories hiding in the campsite. You're seeing the game while it's still being made, so this page keeps growing.</p>
+<nav><a href="../">Play the game</a><a href="#updates">Every update</a><a href="#plants">The real plants</a><a href="#rocks">The rocks</a></nav>
+</div></div>
+</header>
+
+<section class="band log" id="updates"><div class="in">
+<h2>Every update</h2>
+<div class="new">
+<img src="cup.jpg" alt="Marshmallow standing next to a blue enamel camping cup nearly three times his height">
+<div><time>December 28</time><h3>The cup stays put</h3>
+<p>Tall grass ducks so you can see Marshmallow. The coffee cup had started doing it too! Now only grass and clover duck. The cup, log, firewood and pine cones stay solid.</p>
+<p><b>Your turn:</b> does anything else bend or shrink when it shouldn't?</p></div>
+</div>
+<ol class="old">
+<li><time>December 27</time><div><h3>A new welcome</h3><p>There's a brand new title picture, with Truman in it. Five marshmallows open the show, and one gets away.</p></div></li>
+<li><time>December 24, part 2</time><div><h3>Quicker and smoother</h3><p>The campsite is ready sooner, with fewer hiccups. Bug reports now tell us how fast the game ran for you.</p></div></li>
+<li><time>December 24</time><div><h3>Steer where you look</h3><p>On a controller, he runs the way you push the stick. Ferns stand tall, and somebody finally scrubbed the moss off the picnic table.</p></div></li>
+<li><time>December 23, part 3</time><div><h3>Truman finds his way</h3><p>The dog goes around things now, and backs out of tight spots. The plank up to the table looks like it slid there.</p></div></li>
+<li><time>December 23, part 2</time><div><h3>Hear the adventure</h3><p>New music, squishes, a crackling fire and paw steps. Truman got a furry coat, and the wood got old.</p></div></li>
+<li><time>December 23</time><div><h3>Meet the new Truman</h3><p>Floppy ears and a real face. You can play with a keyboard or a controller, and tall grass ducks out of your way.</p></div></li>
+<li><time>December 22</time><div><h3>The campground is alive</h3><p>Grass that bends as he runs through, ferns, the first sounds and music, and better camping gear.</p></div></li>
+</ol>
+</div></section>
+
+<section class="band" id="plants"><div class="in">
+<h2>The plants are real New Yorkers</h2>
+<p>We didn't make up a forest. We picked a place, New York's Southern Tier, the hills near Binghamton and Corning. Then we picked a time, the middle of September, and planted what you could find there together.</p>
+<p>Then we shrank you to 3.75 centimeters, about an inch and a half. Here is the campsite, measured in marshmallows.</p>
+<div style="margin:28px 0 8px">
+<div class="bar"><span>Marshmallow</span><div><i class="him" style="width:7.5%"></i><b>1</b></div></div>
+<div class="bar"><span>Camping cup</span><div><i style="width:20%"></i><b>almost 3</b></div></div>
+<div class="bar"><span>Rock polypody, a small fern</span><div><i style="width:36%"></i><b>about 5</b></div></div>
+<div class="bar"><span>Hay-scented fern</span><div><i style="width:80%"></i><b>about 11</b></div></div>
+</div>
+<small>And the big pine? A real one can be more than 500 marshmallows tall. Plant sizes vary, in the game and outdoors.</small>
+<div class="facts">
+<div><h3>Hay-scented fern</h3><p>Crush a frond and it smells like fresh-cut hay. In the game, look for a whole forest of them on the bank past the log.</p></div>
+<div><h3>Eastern white pine</h3><p>Its needles grow in bundles of five, one for each letter in W-H-I-T-E. The Haudenosaunee, whose homelands include this part of New York, know it as the Great Tree of Peace.</p></div>
+<div><h3>Pennsylvania sedge</h3><p>Most of the “grass” you run through isn't grass. It's a sedge, a lookalike that makes soft lawns under oak and pine trees.</p></div>
+<div><h3>Poverty oatgrass</h3><p>This one is a true grass, and it can live in thin, poor soil. Its old leaves dry into curls, like wood shavings around its feet.</p></div>
+<div><h3>Rock polypody</h3><p>A fern that grows right on boulders and cliffs, where there's hardly any soil. Ours are up on the rock ledges.</p></div>
+<div><h3>Lichen</h3><p>The pale, crinkly patches on the rocks aren't moss. A lichen is a fungus and an alga living together as a team.</p></div>
+<div><h3>Oak leaves</h3><p>Red oak leaves on the ground are about four marshmallows long. To him, a leaf is a rug.</p></div>
+<div><h3>White clover</h3><p>The one newcomer. Clover isn't native here: people brought it from Europe. It's at home in campsites and lawns all over New York now.</p></div>
+</div>
+</div></section>
+
+<section class="band deep" id="rocks"><div class="in">
+<h2>The rocks: mostly true</h2>
+<div class="rocks">
+<div><span class="tag">From New York</span><h3>The stair-step ledges</h3><p>These copy the layered sandstone of the Catskill Mountains. Rivers laid that sand down more than 350 million years ago, long before the first dinosaurs. Hard layers wear away slowly, so they stick out like steps.</p></div>
+<div><span class="tag">Visiting from California</span><h3>The rock full of holes</h3><p>Those honeycomb pockets are called tafoni. We copied them from the seaside cliffs at Salt Point, where salty damp helps eat away the sandstone. Scientists still argue about exactly how.</p></div>
+<div><span class="tag">Made up</span><h3>The secret crystal rock</h3><p>Real geodes have crystals inside. One big enough for a marshmallow to squeeze into, sitting in a New York campsite? That's just for fun. Have you found it?</p></div>
+<div><span class="tag">How we make it all</span><h3>Built from scratch</h3><p>Every plant and rock was made for this game. No photos or scans. We study the real thing, then make our own, with softer colors and slightly wider leaves so you can see them on a phone.</p></div>
+</div>
+<p style="margin-top:36px"><b>Know these woods?</b> If we got a plant or a rock wrong, tell us. Use Report a Bug in the game's menu.</p>
+<small>Where we checked: <a href="https://edit.sc.egov.usda.gov/catalogs/esd/140X/F140XY021NY">USDA on this kind of forest</a>, <a href="https://plants.ces.ncsu.edu/plants/dennstaedtia-punctilobula/">NC State on hay-scented fern</a>, <a href="https://cornellbotanicgardens.org/white-pine-the-great-tree-of-peace">Cornell on the Great Tree of Peace</a>, <a href="https://marylandbiodiversity.com/view/3967">poverty oatgrass</a>, <a href="https://www.geo.hunter.cuny.edu/bight/catskill.html">Hunter College on the Catskills</a>, <a href="https://www.parks.ca.gov/pages/734/files/GeoGem%20Note%2016%20Salt%20Point%20State%20Park.pdf">California State Parks on Salt Point</a>.</small>
+</div></section>
+</body>
+</html>
