@@ -12,7 +12,7 @@
   function game(say) {
     var W = 640, H = 200, G = 164, X = 176, INK = '#2b1a12', TAU = Math.PI * 2;
     var c, w = 1, h = 1, d = 1, font = 'sans-serif';
-    var mode = 'idle', t = 0, run = 0, y = 0, vy = 0, held = 0, sq = 0, speed = 0, dist = 0, bonus = 0, best = 0, since = 0, next = 0, blink = 2, pace = 1, camp = false, campAt = 0, key = 'Tap';
+    var mode = 'idle', t = 0, run = 0, y = 0, vy = 0, held = 0, sq = 0, speed = 0, dist = 0, bonus = 0, best = 0, record = false, since = 0, next = 0, blink = 2, pace = 1, camp = false, campAt = 0, key = 'Tap';
     var things = [], flies = [], dust = [], flyAt = 0, lastBeat = 0;
     function rnd(n) { var x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); }
     function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
@@ -91,7 +91,7 @@
       truman(); dust.forEach(function (p) { c.globalAlpha = p.a; dot(p.x, p.y, p.r, '#d9bd93'); }); c.globalAlpha = 1; mallow();
       if (mode !== 'idle') { words(String(score()), W - 14, 62, 24, 'right'); if (best) words('Best ' + best, W - 14, 84, 13, 'right', '#ffd9a0'); }
       if (mode === 'idle') words(key + ' to hop!', W * .66, 88, 30, 'center');
-      if (mode === 'licked') { words(score() >= best && score() > 0 ? 'Licked! New best!' : 'Licked!', W * .62, 78, 30, 'center'); if (since > .7) words(key + ' to hop again', W * .62, 108, 18, 'center', '#ffd9a0'); }
+      if (mode === 'licked') { words(record ? 'Licked! New best!' : 'Licked!', W * .62, 78, 30, 'center'); if (since > .7) words(key + ' to hop again', W * .62, 108, 18, 'center', '#ffd9a0'); }
       if (camp) { var u = Math.min(1, (t - campAt) * 4); words('Camp is ready!', 16, 62 - (1 - u) * 30, 20, 'left', '#c9f29a'); }
     }
     function step(dt) {
@@ -112,7 +112,7 @@
       things = things.filter(function (o) { return o.x > -60; });
       flies = flies.filter(function (f) { if (Math.abs(f.x - X) < 24 && Math.abs(f.up - y - 20) < 30) { bonus += 10; return false; } return f.x > -20; });
       for (var j = 0; j < things.length; j++) { var o = things[j], hit = o.kind === 'bird' ? Math.abs(o.x - X) < 26 && y + 36 > o.up - 6 && y < o.up + 6 : Math.abs(o.x - X) < GEAR[o.kind][0] + 9 && y < GEAR[o.kind][1] - 7;
-        if (hit) { mode = 'licked'; since = 0; vy = Math.min(vy, 0); if (score() > best) { best = score(); say({ best: best }); } say({ mode: mode }); break; } }
+        if (hit) { mode = 'licked'; since = 0; vy = Math.min(vy, 0); record = score() > best; if (record) { best = score(); say({ best: best }); } say({ mode: mode }); break; } }
     }
     function hop() {
       if (mode === 'idle' || (mode === 'licked' && since > .45)) { mode = 'run'; run = 0; dist = 0; bonus = 0; things = []; flies = []; next = 420; y = 0; vy = 0; say({ mode: mode }); }
@@ -166,7 +166,7 @@
   function make() {
     if (box) return true;
     try {
-      box = document.createElement('div'); cv = document.createElement('canvas'); box.id = 'ota-waiting'; box.setAttribute('role', 'button'); box.setAttribute('aria-label', 'Mini game: tap to make Marshmallow hop');
+      box = document.createElement('div'); cv = document.createElement('canvas'); box.id = 'ota-waiting'; box.setAttribute('role', 'button'); box.tabIndex = 0; box.setAttribute('aria-label', 'Mini game: tap to make Marshmallow hop');
       box.style.cssText = 'position:fixed;z-index:2147482000;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;border-radius:14px;overflow:hidden;box-shadow:0 0 0 3px #fff3dc,0 0 0 5px #2b1a12,0 6px 18px rgba(0,0,0,.4)';
       box.attachShadow({ mode: 'open' }).appendChild(cv);        // out of Godot's sight: it takes the first canvas it finds
       cv.style.cssText = 'display:block;width:100%;height:100%';
@@ -183,6 +183,7 @@
       }
       box.addEventListener('pointerdown', function (e) { e.preventDefault(); e.stopPropagation(); down = true; tell({ hop: true, key: e.pointerType === 'touch' ? 'Tap' : undefined }); });
       ['touchstart', 'touchend', 'mousedown', 'click'].forEach(function (n) { box.addEventListener(n, function (e) { e.stopPropagation(); if (e.cancelable) e.preventDefault(); }, { passive: false }); });
+      box.addEventListener('click', function (e) { if (e.detail === 0) window.otaWait.hop(); });     // a screen reader's press: no pointer came before it
       beat = setInterval(function () { lay(); if (shown) tell({ beat: true }); }, 80);
       mode = 'idle'; lay(); return true;
     } catch (e) { stop(); dead = true; return false; }
@@ -205,6 +206,7 @@
     camp: function (v) { ready = v; tell({ camp: v }); },
     hop: function (key) { tell({ hop: true, key: key }); setTimeout(function () { tell({ up: true }); }, 130); },
     used: function () { return used; },
+    ready: function () { return ready; },                      // camp is: Start can be pressed
     busy: function () { return shown && (mode === 'run' || (mode === 'licked' && performance.now() - overAt < 900)); },
     end: stop,
     look: function () { tell({ look: true }); return seen; }
