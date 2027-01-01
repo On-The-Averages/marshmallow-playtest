@@ -195,8 +195,8 @@
   addEventListener('pointercancel', function () { down = false; tell({ up: true }); }, true);
   /* Space, W and up hop here while it shows. Enter goes on to the game: Start. */
   var KEYS = { Space: 1, ArrowUp: 1, KeyW: 1 };
-  addEventListener('keydown', function (e) { if (!shown || !KEYS[e.code]) return; e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) tell({ hop: true, key: 'Space' }); }, true);
-  addEventListener('keyup', function (e) { if (!shown || !KEYS[e.code]) return; e.stopImmediatePropagation(); tell({ up: true }); }, true);
+  addEventListener('keydown', function (e) { if (!shown || !(KEYS[e.code] || e.code === 'Enter' && document.activeElement === box)) return; e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) tell({ hop: true, key: 'Space' }); }, true);
+  addEventListener('keyup', function (e) { if (!shown || !(KEYS[e.code] || e.code === 'Enter' && document.activeElement === box)) return; e.stopImmediatePropagation(); tell({ up: true }); }, true);
 
   /* For the game (hud.gd). Fractions of the window, so nothing here knows its units. */
   window.otaWait = {
